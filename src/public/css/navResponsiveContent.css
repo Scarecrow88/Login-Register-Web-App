@@ -1,0 +1,152 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+@font-face {
+    font-family: 'Segoe UI Light';
+    src: url('/font/segoe-ui-light.ttf');
+}
+body {
+    font-family: 'Segoe UI Light';
+    background-image: url(../img/Pattern1.png);
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+.bodybox::-webkit-scrollbar {
+    width: 10px;
+} 
+.bodybox::-webkit-scrollbar-track {
+    background-color: #7b2cbf;
+    border-radius: 5px;
+
+}
+.bodybox::-webkit-scrollbar-thumb {
+    background-color: #18012d;
+    border-radius: 5px;
+    
+}
+.navheader {
+    height: 80px;
+    background-color: #3c096c;
+    box-shadow: 0 3px 18px black;
+    position: fixed;
+    width: 100%;
+    top: 0;
+    left: 0;
+    z-index: 1;
+}
+.navbox {
+    margin-left: 40px;
+    display: flex;
+    justify-content: space-between;
+    max-width: 1292px;
+}
+.navlogo, .navmenuitem a {
+    color: #7b2cbf;
+    text-decoration: none;
+}
+.navmenu {
+    margin-right: 40px;
+    display: flex;
+    list-style: none;
+}
+.navmenuitem {
+    width: max-content;
+    margin: 0 10px;
+    font-size: 18px;
+    line-height: 80px;
+}
+.navmenuitem a {
+    padding: 15px 20px;
+    border-radius: 10px;
+}
+.navmenuitem a:hover {
+    background-color: #240046;
+    transition: 0.5s;
+}
+.navlogo {
+    font-size: 30px;
+    font-weight: bold;
+    padding: 0 40px;
+    line-height: 80px;
+}
+.navtoggle {
+    height: 60px;
+    padding: 10px 20px;
+    line-height: 60px;
+    background: none;
+    border: none;
+    display: none;
+}
+.navtoggle svg {
+    width: 30px;
+    height: 30px;
+}
+@media screen and (max-width: 1093px) {
+    .navbox {
+        margin-left: 10px;
+    }
+    .navlogo {
+        font-size: 23px;
+    }
+}
+@media screen and (max-width: 966px) {
+    .navbox {
+        margin-left: 10px;
+    }
+    .navlogo {
+        font-size: 23px;
+        padding: 28px 24px;
+        line-height: 25px;
+    }
+}
+@media screen and (max-width: 768px) {
+    .navheader {
+        height: 60px;
+    }
+    .navlogo {
+        height: 60px;
+        font-size: 25px;
+        padding: 0 20px;
+        line-height: 60px;
+    }
+    .navmenu {
+        width: 100%;
+        padding: 20px 0;
+        align-items: center;
+        margin-right: 20px;
+        flex-direction: column;
+        background-color: #7b2cbf;
+        position: fixed;
+        left: 0;
+        top: 60px;
+        height: calc(100% - 60px);
+        overflow-y: auto;
+        left: 100%;
+        transition: left 0.3s;
+        z-index: 1;
+    }
+    .navmenuitem {
+        height: 60px;
+        line-height: 60px;
+    }
+    .navmenuitem a {
+        color: #240046;
+        font-weight: bolder;
+    }
+    .navmenuitem a:hover {
+        background: none; 
+        color: #9d4edd;
+    }
+    .navtoggle {
+        display: block;
+    }
+    .navmenuvisible {
+        left: 0;
+    }
+    .navtoggle:focus:not(:focus-visible) {
+        outline: none;
+    }
+}

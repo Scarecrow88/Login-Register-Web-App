@@ -1,0 +1,56 @@
+<%- include('includes/headLogged.ejs') %>
+<body class="bodybox">
+    <div class="cardbox">
+        <div class="profilebox">
+            <div class="imgbox" data-="">
+                <img src="/img/Profile1.png" alt="">
+            </div>
+            <h2><%= user.AUTNICKNAME %></h2>
+            <h3><%= user.USENICKNAME %></h3>
+            <div>
+                <h2>Numero de inventarios: 0</h2>
+            </div>
+            <div class="buttlistbox">
+                <div>
+                    <button class="buttbox">Crear inventario</button>
+                </div>
+                <div>
+                    <button class="buttbox" id="deluserbutt">Elinimar cuenta</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script>
+        document.getElementById('deluserbutt').addEventListener('click', (e) => {
+        const userId = "<%= user.USEID %>";
+        const url = `http://localhost:3000/delete/${userId}`;
+        //e.preventDefault ()
+        const options = {
+            method: 'POST',
+            credentials: 'include', // <- Esto es importante para que la cookie viaje
+            headers: {
+                'Content-Type': 'application/json'
+            }
+        };
+
+        fetch(url, options)
+            .then(res => {
+                if (!res.ok) {
+                    throw new Error('Error en la solicitud');
+                }
+                window.location.href = '/';
+                return res.json();
+            })
+            .then(data => {
+                console.log('Usuario eliminado y sesión destruida:', data);
+                // Esperar un momento antes de redirigir
+                setTimeout(() => {
+                    window.location.href = '/';
+                }, 500);
+            })
+            .catch(error => {
+                console.error('Error:', error);
+            });
+        });
+    </script>
+<%- include('includes/foot.ejs') %>

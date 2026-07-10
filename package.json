@@ -1,0 +1,36 @@
+{
+  "name": "login-register-web-app",
+  "version": "1.0.0",
+  "description": "Monolito de login y autenticacion con sesion y token funcionando en un mismo servidor",
+  "keywords": [
+    "node",
+    "express",
+    "ejs",
+    "jwt",
+    "authentication",
+    "login",
+    "register",
+    "mysql"
+  ],
+  "license": "MIT",
+  "author": "Scarecrow88",
+  "type": "commonjs",
+  "main": "app.js",
+  "scripts": {
+    "dev": "node ./src/app.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "dependencies": {
+    "cookie-parser": "^1.4.7",
+    "cors": "^2.8.6",
+    "ejs": "^5.0.2",
+    "express": "^5.2.1",
+    "express-session": "^1.19.0",
+    "jsonwebtoken": "^9.0.3",
+    "morgan": "^1.10.1",
+    "mysql": "^2.18.1"
+  },
+  "devDependencies": {
+    "dotenv": "^17.4.2"
+  }
+}

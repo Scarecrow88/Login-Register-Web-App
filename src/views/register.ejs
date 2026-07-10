@@ -1,0 +1,22 @@
+<%- include('includes/head.ejs') %>
+    <main>
+        <div class="databox" style="height: 330px">
+            <form action="/user/create" method="POST">
+                <h2>Registrarse</h2>
+                <div>
+                    <input class="textfield" name="USENICKNAME" id="realnamebox" type="text" placeholder="Enter name" autocomplete="off" required>
+                </div>
+                <div>
+                    <input class="textfield" name="AUTNICKNAME" id="nicknamebox" type="text" placeholder="Enter username" autocomplete="off" required>
+                </div>
+                <div>
+                    <input class="textfield" name="AUTPASSWORD" id="passwordbox" type="password" placeholder="Enter password" autocomplete="off" required>
+                </div>
+                <div style="padding-top: 10px">
+                    <button class="formbutton" type="submit">Sign In</button>
+                </div>
+            </form>
+        </div>
+    </main>
+    
+<%- include('includes/foot.ejs') %>
